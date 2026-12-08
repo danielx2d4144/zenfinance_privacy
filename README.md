@@ -207,6 +207,8 @@ code/
 └── infra/             docker-compose data stack (Postgres, IPFS, graph-node, Anvil)
 ```
 
+**Note on third-party code:** `code/contracts/lib/` holds vendored third-party libraries (forge-std, OpenZeppelin Contracts, account-abstraction, etc.) — they are dependencies, not original NoctFinance code. The original work in this repo is the circuits, contracts in `code/contracts/src/`, dapp, backend, and SDKs listed above.
+
 ### Off-chain services
 
 **data-api** (`code/backend/data-api`) — the relayer. Browsers post proofs and
@@ -400,7 +402,7 @@ Full glossary: [GLOSSARY.md](GLOSSARY.md)
 
 ## License
 
-MIT License.
+MIT License — see [LICENSE](LICENSE).
 
 ---
 

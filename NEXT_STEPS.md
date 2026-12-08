@@ -1,8 +1,8 @@
 # NoctFinance — Current Status & Next Steps
 
-**Last Updated:** 2026-08-19  
+**Last Updated:** 2026-08-24 (v3.0 deployment)  
 **Project:** Privacy lending protocol on Horizen testnet  
-**Phase:** Phase 2 completion
+**Phase:** v3.0 deployed — Phase 2 complete, Phase 3 next
 
 ---
 
@@ -47,26 +47,21 @@ const PROOF_SETTINGS = {
 
 ---
 
-## 🔄 Current Status: Pending Redeployment
+## ✅ Current Status: v3.0 Deployed — 2026-08-24
+
+**Current release:** v3.0 — deployed 2026-08-24 at block 26008305, with Stork oracle integration. See README.md for the full contract address list and `code/contracts/deployments/horizen-testnet-2651420-v3-stork.json` for the deployment manifest.
 
 ### What's Done
 - Browser proves with correct format
 - All VKs registered with Kurier
 - Backend knows correct VK hashes
+- **Task #27 — done:** VkRegistry updated with the new Keccak VK hashes and ZkVerifier redeployed as part of v3.0. The redeploy described below is no longer pending.
 
 ### What's Pending
 
-**Task #27: Update VkRegistry and redeploy ZkVerifier**
-
-The on-chain VkRegistry still has old Poseidon2 hashes. Need to:
-
-1. Update `VkRegistry.sol` with new Keccak VK hashes
-2. Redeploy ZkVerifier contract on Horizen testnet
-3. Update deployment addresses in configs
-
 **Task #18: Test live proof submission**
 
-After redeployment:
+Now that v3.0 is deployed:
 1. Generate supply proof in browser
 2. Submit to Kurier → verify reaches `Aggregated` status
 3. Call `verifyAndConsume` on-chain → verify `ProofConsumed` event
@@ -76,9 +71,9 @@ After redeployment:
 
 ## 📋 Next Steps
 
-### Phase 2 Completion (This Week)
+### Phase 2 Completion — done with v3.0 (2026-08-24)
 
-1. **Redeploy contracts** with updated VK hashes
+1. ~~**Redeploy contracts** with updated VK hashes~~ — done, v3.0 deployed 2026-08-24
 2. **Test supply proof** end-to-end on Horizen testnet
 3. **Verify borrow proof** works with new format
 4. **Document the fix** in changelog
@@ -181,5 +176,5 @@ These are **future directions** documented in `CCN_TECHNICAL_PIVOT.md` but on ho
 ---
 
 **Current blocker:** None  
-**Next action:** Redeploy VkRegistry with Keccak VK hashes  
-**ETA to Phase 3:** 2-3 days after redeployment + testing
+**Next action:** Test live proof submission (Task #18) on the deployed v3.0 contracts  
+**ETA to Phase 3:** After live proof testing
